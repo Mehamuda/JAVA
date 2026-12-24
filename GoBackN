@@ -1,0 +1,32 @@
+import java.util.Scanner;
+public class GoBackN {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Total Frames : ");
+        int frames = sc.nextInt();
+        System.out.print("Enter Lost Frame Number : ");
+        int lost = sc.nextInt();
+        for (int i = 1; i <= frames; i++) {
+            System.out.println("Sending Frame " + i);
+            if (i == lost) {
+                System.out.println("Frame " + i + " Lost");
+                for (int j = i + 1; j <= frames; j++) {
+                    System.out.println("Sending Frame " + j);
+                    System.out.println("Discarded");
+                }
+                System.out.println("\nTimeout Occurred");
+                for (int j = lost; j <= frames; j++) {
+                    System.out.println("Resending Frame " + j);
+                    System.out.println("ACK received for Frame " + j);
+                }
+                System.out.println("\nTransmission Successful");
+                return;
+            }
+            else {
+                System.out.println("ACK received for Frame " + i);
+            }
+        }
+        System.out.println("\nTransmission Successful");
+    }
+	
+}
